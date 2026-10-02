@@ -1,5 +1,7 @@
 # Project state
 
+Contents: Authorities; Beads operations; One-time imports and settings (includes the `SETTINGS.md` template); Dashboard snapshot; First-run mutation budget; Records used by later revisions; Session breadcrumb (includes the handoff template); Review, blocker, cleanup, and deployment evidence.
+
 ## Authorities
 
 | Concern | Authority | Task 1 handling |

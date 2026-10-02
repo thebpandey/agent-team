@@ -2,7 +2,8 @@
 name: agent-team
 metadata:
   version: "9.0.0"
-description: Use when coordinating an active Codex or Claude development session with Beads: inspect status, initialize Beads after explicit approval, or select a bounded page of ready work.
+  intended_model: opus
+description: "Use when coordinating an active Codex or Claude development session with Beads: inspect status, initialize Beads after explicit approval, or select a bounded page of ready work."
 ---
 
 # Agent-Team v9
@@ -26,6 +27,14 @@ First confirm that the requested directory is a Git worktree:
 ```sh
 git rev-parse --is-inside-work-tree
 ```
+
+Then confirm the Beads CLI is present:
+
+```sh
+command -v bd && bd --version
+```
+
+If `bd` is missing, report "Beads CLI not installed (tested with Beads 1.2.2); no change made" and stop. Do not install it. Report a different version as untested before continuing.
 
 Then inspect Beads at the Agent-Team/project/task-authority boundary: make no Agent-Team write, task or database mutation, or Git change.
 
@@ -107,6 +116,23 @@ After `start` reads its bounded ready page, choose only disjoint work. Default t
 Prepare a distinct Git worktree for each active task, pass bounded task context and applicable rules, and retain the actual native handle in this active session. On bounded waits, inspect the host result; if progress is absent after the agreed interval, request status through the same handle, record a stale/hung concern, and continue unrelated lanes. Refill a completed retained team with at most four more ordered tasks. An explicit no-launch rejection creates no handle or completion; an ambiguous launch is task-local uncertainty, not permission to invent a replacement.
 
 Use [native host routing](references/HOSTS.md) for host operations and [the worker contract](references/WORKER_RULES.md) for assignment limits.
+
+Track each dispatched task with this checklist in the active session and tick items only on observed evidence:
+
+```text
+TASK <Beads ID>
+- [ ] claimed: bd update ID --claim
+- [ ] worktree created for this task only
+- [ ] dispatched to a native handle (handle recorded)
+- [ ] candidate revision + test evidence received
+- [ ] independent review: VERDICT CLEAN for this exact revision
+- [ ] orchestrator recheck matches task, reviewer, revision, scope
+- [ ] integrated and committed in the main worktree
+- [ ] closed: bd close ID --reason <CLEAN review + integrated revision>
+- [ ] worktree and branch removed (clean, verified merged)
+```
+
+On `FIX`, untick "candidate revision" and every item after it, then repeat from there with the new revision. On a failed recheck or integration, stop at that item and keep the issue open with its evidence.
 
 ### Launch uncertainty and temporary holds
 

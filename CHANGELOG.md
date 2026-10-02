@@ -1,5 +1,12 @@
 # Changelog
 
+## [Unreleased]
+
+- Check that the Beads CLI is present (`command -v bd && bd --version`) before any Beads command; report and stop when it is missing.
+- Add a per-task dispatch checklist with a `FIX` loop-back to the native team dispatch section.
+- Quote the skill description so strict YAML parsers accept it; add informational `metadata.intended_model`.
+- Add a contents line to `references/STATE.md`.
+
 ## [9.0.0] - 2026-09-25
 
 - Replace the v8 controller distribution with a skill-first Agent-Team package: one reviewed shared skill tree and a platform-matched installer.
