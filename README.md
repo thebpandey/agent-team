@@ -6,6 +6,8 @@ Choose your OS bundle from the [v9.0.0 release](https://github.com/thebpandey/ag
 
 After installing, open a Git project and ask `$agent-team status` then `$agent-team start` in Codex, or `/agent-team status` then `/agent-team start` in Claude.
 
+Plain-language walkthrough and case study: [Agent-Team on bhaskarpandey.com](https://www.bhaskarpandey.com/work/agent-team). Built by [Bhaskar Pandey](https://www.bhaskarpandey.com), AI & Automation Solutions Engineer.
+
 ## Install v9.0.0
 
 Choose the ZIP for your operating system and download its matching `.sha256` file from the [v9.0.0 release](https://github.com/thebpandey/agent-team/releases/tag/v9.0.0). Each ZIP contains the same skill and only the matching installer; `any` means it has no CPU-specific executable.
